@@ -8,6 +8,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/louke-ai/browserd/actions/workflows/ci.yml/badge.svg)](https://github.com/louke-ai/browserd/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 </div>
 
@@ -158,3 +159,7 @@ make test-matrix    # 验证默认 / no_mcp / no_rpc 三种构建矩阵
 ```
 
 跨平台 CI 与 Tag 自动发布流程见 `.github/workflows/ci.yml` 与 `.github/workflows/release.yml`。
+
+## 许可证
+
+本项目基于 [Apache License 2.0](LICENSE) 开源。

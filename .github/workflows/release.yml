@@ -67,7 +67,7 @@ jobs:
           # shellcheck disable=SC2086
           go build $TAGS_FLAG -trimpath -ldflags="-s -w" -o "${DIST}/${BIN_BASE}${EXT}" ./cmd/browserd
 
-          cp README.md README.zh-CN.md "$DIST/"
+          cp LICENSE README.md README.zh-CN.md "$DIST/"
           cp -r examples "$DIST/"
 
           mkdir -p out

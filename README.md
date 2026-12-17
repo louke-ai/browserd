@@ -8,6 +8,7 @@ Raw CDP without global `Runtime.enable` · Token-saving MCP (`core` + `browser_m
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/louke-ai/browserd/actions/workflows/ci.yml/badge.svg)](https://github.com/louke-ai/browserd/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 </div>
 
@@ -158,3 +159,7 @@ make test-matrix    # Verify default, no_mcp, and no_rpc build tag modes
 ```
 
 See `.github/workflows/ci.yml` and `.github/workflows/release.yml` for cross-platform CI and release automation.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
