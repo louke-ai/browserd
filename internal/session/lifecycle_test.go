@@ -43,7 +43,6 @@ func newFakeBrowserInstance() (*BrowserInstance, *atomic.Int32) {
 	// and falls back to bi.terminate(). Instead, for unit tests with fake BrowserInstance,
 	// we can watch close via closeSession/CloseProfile or give it a pre-closed exited chan when done.
 	// Wait: let's test BrowserInstance.Close() safely by using attached=nil and checking state!
-	_ = closed
 	return bi, &closed
 }
 
