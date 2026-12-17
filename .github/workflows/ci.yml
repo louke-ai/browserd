@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+  build-matrix:
+    name: Build & Protocol Matrix
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build all variants
+        run: make build-all build-rpc build-mcp
+
+      - name: Run protocol test matrix
+        run: make test-matrix
+
+      - name: Ensure disabling both protocols fails to compile
+        shell: bash
+        run: |
+          if go build -tags "no_rpc no_mcp" -o /tmp/browserd-invalid ./cmd/browserd 2>/dev/null; then
+            echo "ERROR: build should have failed with -tags 'no_rpc no_mcp'"
+            exit 1
+          fi
+          echo "OK: invalid tag combination rejected at compile time"
+
+      - name: Validate demo playbooks
+        run: ./bin/browserd validate --playbooks-dir examples/playbooks
+
+      - name: Smoke test binaries
+        shell: bash
+        run: |
+          ./bin/browserd version
+          ./bin/browserd-rpc version
+          ./bin/browserd-mcp version
+          ./bin/browserd test

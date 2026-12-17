@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "domain": "example.com",
+  "version": 1,
+  "description": "Shared defaults, named locators, and human-assist guards for example.com",
+  "defaults": {
+    "step_timeout_ms": 8000,
+    "capture_on_failure": true,
+    "dialog_policy": {
+      "mode": "dismiss"
+    }
+  },
+  "locators": {
+    "page_heading": {
+      "any": [
+        { "ax": { "role": "heading", "name": "Example Domain", "exact": false } },
+        { "css": "h1" }
+      ]
+    },
+    "more_info_link": {
+      "any": [
+        { "ax": { "role": "link", "name": "More information", "exact": false } },
+        { "css": "a[href]" }
+      ]
+    }
+  },
+  "guards": [
+    {
+      "name": "login_required",
+      "code": "login_required",
+      "message": "Detected redirect to a login page; please complete sign-in via live takeover and resume.",
+      "when": ["after_navigate", "on_error"],
+      "action": "human_assist",
+      "condition": {
+        "any": [
+          { "type": "url_contains", "value": "/login" },
+          { "type": "url_contains", "value": "/signin" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "id": "example-com-inspect-v1",
+  "domain": "example.com",
+  "action": "inspect",
+  "version": 1,
+  "description": "Deterministic 0-token demo playbook: open a target URL, wait for heading, extract title/heading/link, and return structured outputs.",
+  "inputs": {
+    "url": {
+      "type": "string",
+      "required": false,
+      "default": "https://example.com",
+      "title": "Target URL",
+      "description": "Page URL to inspect"
+    },
+    "follow_link": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "title": "Follow More Info Link",
+      "description": "Optionally click the main link before capturing the final URL"
+    }
+  },
+  "outputs": {
+    "title": "{{vars.title}}",
+    "heading": "{{vars.heading}}",
+    "link_href": "{{vars.link_href}}",
+    "final_url": "{{vars.final_url}}"
+  },
+  "steps": [
+    {
+      "id": "open_page",
+      "op": "navigate",
+      "desc": "Navigate to target URL",
+      "with": {
+        "url": "{{inputs.url}}",
+        "wait_until": "settle"
+      }
+    },
+    {
+      "id": "wait_heading",
+      "op": "wait",
+      "desc": "Wait until page heading is visible",
+      "timeout_ms": 10000,
+      "with": {
+        "condition": {
+          "type": "visible",
+          "target": { "ref": "page_heading" }
+        }
+      }
+    },
+    {
+      "id": "extract_title",
+      "op": "extract",
+      "with": {
+        "source": "title",
+        "as": "title"
+      }
+    },
+    {
+      "id": "extract_heading",
+      "op": "extract",
+      "with": {
+        "source": "text",
+        "target": { "ref": "page_heading" },
+        "as": "heading"
+      }
+    },
+    {
+      "id": "extract_link",
+      "op": "extract",
+      "with": {
+        "source": "attr",
+        "attr": "href",
+        "target": { "ref": "more_info_link" },
+        "as": "link_href"
+      }
+    },
+    {
+      "id": "maybe_follow",
+      "op": "click",
+      "desc": "Follow link when inputs.follow_link is true",
+      "when": {
+        "type": "var_truthy",
+        "var": "inputs.follow_link"
+      },
+      "with": {
+        "target": { "ref": "more_info_link" },
+        "human": true
+      }
+    },
+    {
+      "id": "extract_final_url",
+      "op": "extract",
+      "with": {
+        "source": "url",
+        "as": "final_url"
+      }
+    }
+  ]
+}

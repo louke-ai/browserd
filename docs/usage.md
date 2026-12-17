@@ -42,6 +42,11 @@
 
 `click` 和 `type` 的正向等待最多 15000ms。给依赖 AX 引用的调用使用当前页面快照。
 
+## MCP 与 ToolRPC Stdio
+
+- **MCP（默认省 Token `core` 模式：15 核心工具 + `browser_more`）**：`./bin/browserd mcp [--toolset core|all|<groups>] [--headless]`
+- **ToolRPC**：`./bin/browserd rpc [--oneshot]`
+
 ## 声明式回放
 
-把 `<domain>_<action>.json` 模板放在配置的回放配置目录。可用 `_domains/<domain>.json` 存共享定位、默认值和守卫。两者的规范版本均为 `schema_version: "1.0"`。执行 `lok-browser validate --playbooks-dir <目录>` 预校验，调用 `replay` 时传入模板名称与其声明的参数。守卫发现待人工检查状态时，看运行结果和诊断，再决定是否继续。设计细节见[浏览器实现](../dev/browser-dev.md)。
+把 `<domain>_<action>.json` 模板放在配置的回放配置目录。可用 `_domains/<domain>.json` 存共享定位、默认值和守卫。两者的规范版本均为 `schema_version: "1.0"`。执行 `browserd validate --playbooks-dir <目录>` 预校验（可先试 `examples/playbooks`），调用 `replay` 时传入域名、剧本标识与参数。守卫发现待人工检查状态时，看运行结果和诊断，再决定是否继续。设计细节见[架构实现](architecture.md)。
