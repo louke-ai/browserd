@@ -1,0 +1,13 @@
+# Binaries
+bin/
+/browserd
+/browserd.exe
+*.exe
+*.test
+*.out
+
+# Runtime & local state
+runtime/
+*.sock
+.DS_Store
+.idea/

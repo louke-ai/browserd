@@ -1,0 +1,12 @@
+descriptor:
+  name: "lok-browser"
+  version: "2.0.0"
+  protocol_version: 1
+  category: "browser"
+  author: "Louke Core Team"
+  description: "通用浏览器自动化与无障碍树感知工具（Schema 与 Action 列表由 tool.describe 动态提供）"
+  transports: ["stdio-oneshot", "stdio-daemon", "http-rpc"]
+  self_test:
+    command: "bin/lok-browser.exe"
+    args: ["test"]
+    timeout: 20s
